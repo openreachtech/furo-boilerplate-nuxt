@@ -73,6 +73,7 @@
     "js-yaml@3": "^3.15.2",
     "js-yaml@4": "^4.3.2",
     "minimatch@10": "^11.0.4",
+    "node-forge": "^1.4.4",
     "serialize-javascript@7": "^7.1.4"
   },
   "allowScripts": {
