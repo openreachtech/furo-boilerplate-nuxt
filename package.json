@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
-    "@babel/preset-env": "^7.29.7",
+    "@babel/preset-env": "^7.29.14",
     "@nuxt/icon": "^1.15.0",
     "@openreachtech/eslint-config": "^4.5.0",
     "@openreachtech/jest-constructor-spy": "^1.1.2",
