@@ -75,6 +75,14 @@ const IGNORED_ADVISORIES = [
     removeWhen: 'npm audit on this lockfile no longer reports GHSA-4pf9-5fpx-xmr6, after @mapbox/node-pre-gyp moves to a release that works with tar >=8.0.0, or @vercel/nft stops depending on it',
     patchedOnlyIn: 'tar 8.0.0, a new major that @mapbox/node-pre-gyp does not support: 2.0.3, its latest release, still depends on tar ^7.4.0',
   },
+  {
+    id: 'GHSA-3wwj-8j6r-q339',
+    package: 'tar',
+    path: 'nuxt > @nuxt/nitro-server > nitropack > @vercel/nft > @mapbox/node-pre-gyp > tar',
+    reason: 'No patched release in tar 7.x: the advisory covers tar >=7.5.5 <8.0.0, and 7.5.24 is the latest 7.x release. The flaw is node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5). Only tar 8.0.0 breaks @mapbox/node-pre-gyp: install.js uses tar.extract() without a file option as a stream, which tar 8.0.5 refuses with "extract needs input or file", and package.js calls tar.create() with a callback, which tar 8.0.5 ignores. tar is reached through @mapbox/node-pre-gyp alone. @vercel/nft requires only versioning.js and napi.js of it in binary-locators.js and passes its exports as values to the analysis in analyze.js, and node-pre-gyp.js loads install.js, package.js and testpackage.js, the files that require tar, only when one of their commands runs, which nothing here does. tar is installed, because nuxt is a dependency of this package, but the built .output holds no tar and no node-pre-gyp (checked with npm run build).',
+    removeWhen: 'npm audit on this lockfile no longer reports GHSA-3wwj-8j6r-q339, after @mapbox/node-pre-gyp moves to a release that works with tar >=8.0.0, or @vercel/nft stops depending on it',
+    patchedOnlyIn: 'tar 8.0.0, a new major that @mapbox/node-pre-gyp does not support: 2.0.3, its latest release, still depends on tar ^7.4.0',
+  },
 ]
 
 export default IGNORED_ADVISORIES
