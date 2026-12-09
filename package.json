@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@openreachtech/furo-nuxt": "^3.0.0",
-    "@openreachtech/furo-vue": "2.1.1",
+    "@openreachtech/furo-vue": "2.1.2",
     "core-js": "^3.51.0",
     "graphql": "^17.1.0",
     "nuxt": "^4.7.0",
