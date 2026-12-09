@@ -41,15 +41,23 @@ export default function useRedirect ({
    * @returns {string | null} - The redirect path
    */
   function extractRedirectPath () {
-    const path = route.query.redirect
+    const {
+      redirect,
+    } = route.query
+    const path = Array.isArray(redirect)
+      ? redirect.at(0)
+      : redirect
 
-    if (!path) {
+    if (typeof path !== 'string') {
       return null
     }
 
-    if (Array.isArray(path)) {
-      return path.at(0)
-        ?? null
+    const [pathname] = path.split(/[?#]/u, 1)
+    if (!pathname.startsWith('/')
+      || /^\/\s*\//u.test(pathname)
+      || /[\\\t\r\n]/u.test(pathname)
+    ) {
+      return null
     }
 
     return path
