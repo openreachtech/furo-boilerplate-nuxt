@@ -106,7 +106,9 @@ export default defineNuxtConfig({
 
     // on client
     public: {
-      ...furoEnv,
+      ENDPOINT_URL: furoEnv.ENDPOINT_URL,
+      WEBSOCKET_URL: furoEnv.WEBSOCKET_URL,
+      RENCHAN_RESTFUL_API_BASE_URL: furoEnv.RENCHAN_RESTFUL_API_BASE_URL,
     },
   },
 
