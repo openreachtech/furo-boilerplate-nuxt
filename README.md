@@ -71,7 +71,7 @@ npm test -- --watch
 | `components.dirs: []` | components are not auto-registered — a component is imported and declared in `components:` |
 | `modules: ['@nuxt/icon']` | the one module registered, and what makes `<Icon>` available |
 | the `pages:extend` hook | `.js` files under `pages/` are dropped from the route table, so a page's context class can sit beside its `.vue` file |
-| `runtimeConfig` | the environment file's values, spread into the server config and into `public` alike |
+| `runtimeConfig` | every environment file value on the server config, and only the allowlisted client keys in `public` |
 | `watch` | editing `.furo-env.development` restarts the dev server |
 
 Global CSS is loaded in one order: `assets/css/variables.css`, then `assets/css/main.css`. furo-nuxt ships no stylesheet, so both are the application's own. The comment above `css` in `nuxt.config.js` names the stylesheets furo-nuxt `1.12.0` shipped, for an application that wants one as a starting point.
@@ -161,7 +161,7 @@ definePageMeta({
 
 ### Environment variables
 
-Values are read through `NuxtFuroEnvLoader`, which parses the dotenv file named after `NODE_ENV` in the repository root — `.furo-env.development` in development, `.furo-env.test` under Jest, and `.furo-env` in production. Nuxt spreads them into `runtimeConfig` and `runtimeConfig.public` alike, and `public` reaches the browser, so nothing secret belongs in the file.
+Values are read through `NuxtFuroEnvLoader`, which parses the dotenv file named after `NODE_ENV` in the repository root (`.furo-env.development` in development, `.furo-env.test` under Jest, and `.furo-env` in production). Nuxt spreads every parsed value into `runtimeConfig` on the server, while `runtimeConfig.public` passes only the allowlisted keys below to the browser. Add any new key that client code reads to `runtimeConfig.public` in `nuxt.config.js`. Keys outside that allowlist do not reach the browser, though server-side keys still live in the server build.
 
 | variable | what it decides |
 | :-- | :-- |
@@ -169,7 +169,7 @@ Values are read through `NuxtFuroEnvLoader`, which parses the dotenv file named 
 | `WEBSOCKET_URL` | the endpoint a subscription connects to |
 | `RENCHAN_RESTFUL_API_BASE_URL` | the origin the RESTful API launchers prefix with `/v1` |
 
-`.furo-env.example` is the file to copy. `.furo-env` and `.furo-env.development` are ignored by git; `.furo-env.test` is committed, because the tests assert against fixed values.
+`.furo-env.example` is the file to copy. Git ignores every `.furo-env*` file except `.furo-env.example` and `.furo-env.test`, which stays committed because the tests assert against fixed values.
 
 ### Tests
 

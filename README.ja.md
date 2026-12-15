@@ -71,7 +71,7 @@ npm test -- --watch
 | `components.dirs: []` | コンポーネントは自動登録しない。import して `components:` に宣言する |
 | `modules: ['@nuxt/icon']` | 登録されている唯一のモジュール。`<Icon>` が使えるのはこれによる |
 | `pages:extend` フック | `pages/` 配下の `.js` はルートテーブルから外れる。ページのコンテキストクラスを `.vue` の隣に置けるようにするため |
-| `runtimeConfig` | 環境ファイルの値を、サーバー側の設定と `public` の両方に展開する |
+| `runtimeConfig` | 環境ファイルの全キーをサーバー側の設定に展開し、`public` には許可リストのキーだけを渡す |
 | `watch` | `.furo-env.development` を編集すると開発サーバーが再起動する |
 
 グローバル CSS の読み込み順は 1 つに決まっています。`assets/css/variables.css`、次に `assets/css/main.css`。furo-nuxt はスタイルシートを同梱していないので、どちらもアプリケーション自身のファイルです。furo-nuxt `1.12.0` が同梱していたスタイルシートは `nuxt.config.js` の `css` の上のコメントに並んでいます。たたき台が欲しいときに参照してください。
@@ -161,7 +161,7 @@ definePageMeta({
 
 ### 環境変数
 
-値は `NuxtFuroEnvLoader` 経由で読みます。リポジトリルートにある、`NODE_ENV` の名前が付いた dotenv ファイルをパースします。development なら `.furo-env.development`、Jest なら `.furo-env.test`、production なら `.furo-env` です。Nuxt はその値を `runtimeConfig` と `runtimeConfig.public` の両方に展開し、`public` はブラウザーに届きます。秘密の値をこのファイルに置いてはいけません。
+値は `NuxtFuroEnvLoader` 経由で読みます。リポジトリルートにある、`NODE_ENV` の名前が付いた dotenv ファイルをパースします。development なら `.furo-env.development`、Jest なら `.furo-env.test`、production なら `.furo-env` です。Nuxt は全キーをサーバー側の `runtimeConfig` に展開し、`runtimeConfig.public` には下の許可リストにあるキーだけをブラウザーへ渡します。クライアントコードが読むキーを増やす場合は、`nuxt.config.js` の `runtimeConfig.public` にも追加してください。許可リスト外のキーはブラウザーには届きませんが、サーバー側の値はサーバービルドに含まれます。
 
 | 変数 | 決めるもの |
 | :-- | :-- |
@@ -169,7 +169,7 @@ definePageMeta({
 | `WEBSOCKET_URL` | subscription が接続するエンドポイント |
 | `RENCHAN_RESTFUL_API_BASE_URL` | RESTful API の launcher が `/v1` を付ける前のオリジン |
 
-コピー元は `.furo-env.example` です。`.furo-env` と `.furo-env.development` は git の管理外で、`.furo-env.test` は同梱されています。テストが固定値を前提に検証するためです。
+コピー元は `.furo-env.example` です。`.furo-env.example` と `.furo-env.test` を除くすべての `.furo-env*` ファイルは git の管理外です。`.furo-env.test` は、テストが固定値を前提に検証するため同梱されています。
 
 ### テスト
 
