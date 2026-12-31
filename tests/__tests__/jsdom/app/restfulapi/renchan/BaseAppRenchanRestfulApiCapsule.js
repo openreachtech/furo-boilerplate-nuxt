@@ -1,8 +1,8 @@
-import BaseAppRenchanRestfulApiCapsule from '~/app/restfulapi/renchan/BaseAppRenchanRestfulApiCapsule.js'
-
 import {
   BaseRenchanRestfulApiCapsule,
 } from '@openreachtech/furo'
+
+import BaseAppRenchanRestfulApiCapsule from '~/app/restfulapi/renchan/BaseAppRenchanRestfulApiCapsule.js'
 
 describe('BaseAppRenchanRestfulApiCapsule', () => {
   describe('inheritance', () => {

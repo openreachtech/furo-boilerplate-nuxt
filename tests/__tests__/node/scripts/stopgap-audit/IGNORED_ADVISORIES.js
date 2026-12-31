@@ -7,7 +7,7 @@
  * If this test fails, fix the entry, not the test.
  */
 
-import IGNORED_ADVISORIES from '../../../../../scripts/stopgap-audit/IGNORED_ADVISORIES.js'
+import IGNORED_ADVISORIES from '~/scripts/stopgap-audit/IGNORED_ADVISORIES.js'
 
 describe('IGNORED_ADVISORIES', () => {
   describe('default export', () => {

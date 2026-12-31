@@ -6,7 +6,7 @@ import {
 import {
   HEADER_KEY,
   STORAGE_KEY,
-} from '../../constants'
+} from '~/app/constants'
 
 /**
  * Base class for all app subscription graphql payloads.

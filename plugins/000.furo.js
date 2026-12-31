@@ -6,13 +6,11 @@ import {
 import {
   FuroGraphqlShare,
 } from '@openreachtech/furo-nuxt'
-
-import AppShare from '../app/shares/AppShare.js'
+import useSubscriptionConnector from '@openreachtech/furo-nuxt/lib/composables/useSubscriptionConnector.js'
 
 import graphqlConfig from '~/app/graphql/graphql.config.js'
 import renchanRestfulApiConfig from '~/app/restfulapi/renchan/restfulapi.config.js'
-
-import useSubscriptionConnector from '@openreachtech/furo-nuxt/lib/composables/useSubscriptionConnector.js'
+import AppShare from '~/app/shares/AppShare.js'
 
 /**
  * Setup graphql config.

@@ -1,6 +1,7 @@
 import {
   BaseGraphqlLauncher,
 } from '@openreachtech/furo'
+
 import BaseAppGraphqlLauncher from '~/app/graphql/client/BaseAppGraphqlLauncher'
 
 beforeEach(() => {
