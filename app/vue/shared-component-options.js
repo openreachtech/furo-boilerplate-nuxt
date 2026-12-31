@@ -1,10 +1,10 @@
 import {
-  useRuntimeConfig,
-} from '#app'
-
-import {
   onMounted,
 } from 'vue'
+
+import {
+  useRuntimeConfig,
+} from '#app'
 
 import {
   useFuroSetup,
@@ -12,7 +12,7 @@ import {
 
 import {
   STORAGE_KEY,
-} from '../constants.js'
+} from '~/app/constants.js'
 
 const {
   setupFuroEnv,

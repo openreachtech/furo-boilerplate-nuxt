@@ -1,4 +1,4 @@
-import nuxtConfig from '../../../nuxt.config.js'
+import nuxtConfig from '~/nuxt.config.js'
 
 describe('nuxt.config', () => {
   describe('default export', () => {

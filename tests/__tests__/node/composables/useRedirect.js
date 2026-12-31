@@ -1,6 +1,7 @@
 import {
   createApp,
 } from 'vue'
+
 import {
   routeLocationKey,
   START_LOCATION,

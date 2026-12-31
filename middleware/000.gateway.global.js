@@ -1,10 +1,9 @@
 import {
-  navigateTo,
-} from 'nuxt/app'
-
-import {
   defineNuxtRouteMiddleware,
 } from '#app'
+import {
+  navigateTo,
+} from 'nuxt/app'
 
 import {
   AccessTokenClerk,

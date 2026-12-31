@@ -2,6 +2,8 @@ import {
   default as openreachtechConfig,
   coreRuleOptionHash,
 } from '@openreachtech/eslint-config'
+
+import importPluginConfig from './eslint/plugin-import.js'
 import vuePluginConfig from './eslint/plugin-vue.js'
 
 export default [
@@ -40,5 +42,6 @@ export default [
     },
   },
 
+  ...importPluginConfig,
   ...vuePluginConfig,
 ]

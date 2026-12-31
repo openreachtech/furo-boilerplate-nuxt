@@ -5,7 +5,7 @@ import {
 import {
   HEADER_KEY,
   STORAGE_KEY,
-} from '../../constants.js'
+} from '~/app/constants.js'
 
 /**
  * Base app for Renchan RESTful API payloads.
