@@ -73,7 +73,7 @@
     "glob": "^15.0.14",
     "js-yaml@3": "^3.15.3",
     "js-yaml@4": "^4.3.3",
-    "minimatch@>=10": "^11.0.25",
+    "minimatch@>=10": "^11.0.29",
     "node-forge": "^1.5.0",
     "parse5@7": "^8.1.1",
     "postcss-selector-parser@7": "^7.1.8",
